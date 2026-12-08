@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#f8eedf"/>
+  <g fill="#efa9b8">
+    <rect x="0" y="0" width="64" height="96"/><rect x="128" y="0" width="64" height="96"/><rect x="256" y="0" width="64" height="96"/><rect x="384" y="0" width="64" height="96"/>
+    <circle cx="32" cy="96" r="32"/><circle cx="160" cy="96" r="32"/><circle cx="288" cy="96" r="32"/><circle cx="416" cy="96" r="32"/>
+  </g>
+  <g fill="#fffdf9">
+    <rect x="64" y="0" width="64" height="96"/><rect x="192" y="0" width="64" height="96"/><rect x="320" y="0" width="64" height="96"/><rect x="448" y="0" width="64" height="96"/>
+    <circle cx="96" cy="96" r="32"/><circle cx="224" cy="96" r="32"/><circle cx="352" cy="96" r="32"/><circle cx="480" cy="96" r="32"/>
+  </g>
+  <path d="M150 300 L362 300 L336 430 Q334 440 324 440 L188 440 Q178 440 176 430 Z" fill="#a33a55"/>
+  <g stroke="#7e2840" stroke-width="10" stroke-linecap="round">
+    <line x1="203" y1="312" x2="214" y2="428"/><line x1="256" y1="312" x2="256" y2="428"/><line x1="309" y1="312" x2="298" y2="428"/>
+  </g>
+  <g fill="#f6d3db" stroke="#4a2c2a" stroke-width="10" stroke-linejoin="round">
+    <path d="M136 300 Q120 250 170 240 Q170 196 222 196 Q240 160 290 176 Q342 186 336 238 Q392 246 376 300 Z"/>
+  </g>
+  <circle cx="276" cy="160" r="26" fill="#a33a55" stroke="#4a2c2a" stroke-width="10"/>
+  <path d="M290 138 Q300 110 326 104" fill="none" stroke="#4a2c2a" stroke-width="10" stroke-linecap="round"/>
+</svg>

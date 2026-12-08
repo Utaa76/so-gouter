@@ -1,0 +1,10 @@
+rules_version = '2';
+// Pas de compte : l'identifiant du carnet (64 caractères) est dérivé du mot de passe.
+// Sans le connaître, on ne peut ni lire ni lister les carnets.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /carnets/{carnet}/{coll}/{docId} {
+      allow read, write: if carnet.size() == 64 && coll in ['meta', 'recettes', 'photos'];
+    }
+  }
+}
