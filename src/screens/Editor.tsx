@@ -2,14 +2,16 @@ import { useState } from 'react'
 import { back, go, type Ctx } from '../App'
 import { buildPart, flatSteps, fmtDuration, isEgg, parseDuration, toEditorPart, uid, unusedIngredients, type EditorPart } from '../logic'
 import { compressPhoto } from '../photo'
-import { CATEGORIES, type Part, type Recipe, type Use } from '../types'
+import { type Part, type Recipe, type Use } from '../types'
 import { Icon } from '../ui'
 
 const emptyPart = (): EditorPart => ({ id: uid(), name: '', ingredientsText: '', stepsText: '' })
 
 export function Editor({ ctx, recipe }: { ctx: Ctx; recipe?: Recipe }) {
   const [title, setTitle] = useState(recipe?.title ?? '')
-  const [category, setCategory] = useState(recipe?.category ?? 'Gâteaux')
+  const [picked, setCategory] = useState(recipe?.category)
+  // Une catégorie peut être renommée ou supprimée depuis l'autre téléphone pendant la saisie.
+  const category = [picked, recipe?.category].find((c) => c && ctx.categories.includes(c)) ?? ctx.categories[0]
   const [servings, setServings] = useState(String(recipe?.servings ?? 6))
   const [mould, setMould] = useState(recipe?.mould ? String(recipe.mould) : '')
   const [duration, setDuration] = useState(fmtDuration(recipe?.duration))
@@ -108,7 +110,7 @@ export function Editor({ ctx, recipe }: { ctx: Ctx; recipe?: Recipe }) {
         <label className="field">
           <span>Catégorie</span>
           <select className="input" value={category} onChange={(e) => setCategory(e.target.value)}>
-            {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
+            {ctx.categories.map((c) => <option key={c}>{c}</option>)}
           </select>
         </label>
         <div className="fields2">

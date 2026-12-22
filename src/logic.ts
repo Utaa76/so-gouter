@@ -411,3 +411,15 @@ export function unusedIngredients(r: Recipe): Ingredient[] {
 export function searchText(r: Recipe) {
   return norm([r.title, r.category, ...r.parts.flatMap((p) => p.ingredients.map((i) => i.name))].join(' '))
 }
+
+/** Catégories du carnet, plus celles que seule une recette connaît encore : aucune recette ne devient introuvable. */
+export function allCategories(list: string[], recipes: Recipe[]): string[] {
+  return [...new Set([...list, ...recipes.map((r) => r.category)])]
+}
+
+/** Message d'erreur si ce nom de catégorie est vide ou déjà pris, sinon ''. `current` : la catégorie renommée. */
+export function categoryError(name: string, cats: string[], current?: string): string {
+  if (!name.trim()) return 'Donne un nom à la catégorie.'
+  const twin = cats.find((c) => c !== current && norm(c) === norm(name.trim()))
+  return twin ? `« ${twin} » existe déjà.` : ''
+}

@@ -25,4 +25,5 @@ export type Recipe = {
   updatedAt: number
 }
 
-export const CATEGORIES = ['Gâteaux', 'Tartes', 'Biscuits', 'Viennoiseries', 'Desserts', 'Salé', 'Autre']
+/** Catégories d'un carnet neuf ; ensuite, elles se modifient dans les réglages. */
+export const DEFAULT_CATEGORIES = ['Gâteaux', 'Tartes', 'Biscuits', 'Viennoiseries', 'Desserts', 'Salé', 'Autre']

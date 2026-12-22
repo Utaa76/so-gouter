@@ -65,6 +65,13 @@ h1, h2, h3 { font-family: var(--serif); margin: 0; }
 .card-title { font-family: var(--serif); font-weight: 700; font-size: 16px; line-height: 1.2; }
 .row { display: flex; align-items: center; gap: 14px; padding: 10px; background: var(--paper); border-radius: 18px; border: 2px solid var(--line); color: var(--cocoa); width: 100%; text-align: left; }
 .row .pic { width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0; }
+.cat-row { padding: 16px 18px; }
+.cat-row .card-title { font-size: 20px; }
+.cat-row svg { color: var(--rasp); flex-shrink: 0; }
+.row .grow .card-title { overflow-wrap: anywhere; }
+.grip { width: 44px; height: 44px; margin-right: -6px; border: 0; padding: 0; background: none; color: var(--muted); display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.grip:disabled { opacity: 0.35; cursor: default; }
+.row.dragged { position: relative; z-index: 5; border-color: var(--rose); box-shadow: 0 8px 20px rgba(74, 44, 42, 0.22); }
 .row .grow { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .pic { background: var(--rose-l) center/cover no-repeat; display: flex; align-items: center; justify-content: center; color: var(--rasp); }
 .list { display: flex; flex-direction: column; gap: 10px; }

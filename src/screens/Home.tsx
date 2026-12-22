@@ -1,14 +1,15 @@
 import { useMemo, useState } from 'react'
-import type { Ctx } from '../App'
+import { back, type Ctx } from '../App'
 import { fmtDuration, norm, searchText } from '../logic'
-import { CATEGORIES, type Recipe } from '../types'
+import type { Recipe } from '../types'
 import { Hearts, Icon, Pic } from '../ui'
 
 const isIosBrowser = () => /iphone|ipad|ipod/i.test(navigator.userAgent) && !(navigator as Navigator & { standalone?: boolean }).standalone
 
 export function Home({ ctx, favorites }: { ctx: Ctx; favorites: boolean }) {
   const [q, setQ] = useState('')
-  const [cat, setCat] = useState('')
+  const [chip, setCat] = useState('')
+  const cat = favorites ? chip : '' // les boutons de filtre n'existent que dans les favoris
   const [hideHint, setHideHint] = useState(() => !!localStorage.getItem('sogouter.hint'))
 
   const filtered = useMemo(() => {
@@ -22,7 +23,8 @@ export function Home({ ctx, favorites }: { ctx: Ctx; favorites: boolean }) {
       .sort((a, b) => a.title.localeCompare(b.title, 'fr'))
   }, [ctx.recipes, q, cat, favorites])
   const chouchous = !favorites && !q && !cat ? ctx.recipes.filter((r) => r.favorite).sort((a, b) => b.rating - a.rating).slice(0, 4) : []
-  const cats = CATEGORIES.filter((c) => ctx.recipes.some((r) => r.category === c))
+  const cats = ctx.categories.filter((c) => ctx.recipes.some((r) => r.category === c))
+  const byCategory = !favorites && !q.trim()
 
   return (
     <div>
@@ -48,7 +50,7 @@ export function Home({ ctx, favorites }: { ctx: Ctx; favorites: boolean }) {
               <Icon.search />
               <input type="search" placeholder="Une recette, un ingrédient…" aria-label="Rechercher" value={q} onChange={(e) => setQ(e.target.value)} />
             </label>
-            {cats.length > 1 && (
+            {favorites && cats.length > 1 && (
               <div className="chips" role="group" aria-label="Catégories">
                 <button className={`chip ${!cat ? 'on' : ''}`} onClick={() => setCat('')}>Tout</button>
                 {cats.map((c) => (
@@ -85,15 +87,58 @@ export function Home({ ctx, favorites }: { ctx: Ctx; favorites: boolean }) {
             <p className="muted" style={{ margin: 0 }}>Ajoutez votre première recette : elle apparaîtra sur vos deux téléphones.</p>
             <a href="#/edit/new" className="btn" style={{ width: 'auto' }}><Icon.plus size={22} /> Ajouter une recette</a>
           </div>
+        ) : byCategory ? (
+          <>
+            <h2 className="h2" style={{ margin: '4px 0 -6px' }}>Nos catégories</h2>
+            <div className="list">
+              {cats.map((c) => <CategoryRow key={c} name={c} n={ctx.recipes.filter((r) => r.category === c).length} />)}
+            </div>
+          </>
         ) : (
           <>
-            {!favorites && <h2 className="h2" style={{ margin: '4px 0 -6px' }}>{q || cat ? `${filtered.length} recette${filtered.length > 1 ? 's' : ''}` : 'Tout le carnet'}</h2>}
+            {!favorites && <h2 className="h2" style={{ margin: '4px 0 -6px' }}>{count(filtered.length)}</h2>}
             <div className="list">
               {filtered.map((r) => <Row key={r.id} r={r} />)}
               {filtered.length === 0 && <p className="muted" style={{ textAlign: 'center' }}>{favorites ? 'Touchez le cœur d’une recette pour l’ajouter ici.' : 'Aucune recette ne correspond.'}</p>}
             </div>
           </>
         )}
+      </main>
+    </div>
+  )
+}
+
+const count = (n: number) => `${n} recette${n > 1 ? 's' : ''}`
+
+function CategoryRow({ name, n }: { name: string; n: number }) {
+  return (
+    <a href={`#/c/${encodeURIComponent(name)}`} className="row cat-row">
+      <div className="grow">
+        <span className="card-title">{name}</span>
+        <span className="small muted">{count(n)}</span>
+      </div>
+      <Icon.next />
+    </a>
+  )
+}
+
+export function CategoryView({ ctx, category }: { ctx: Ctx; category: string }) {
+  const recipes = ctx.recipes.filter((r) => r.category === category).sort((a, b) => a.title.localeCompare(b.title, 'fr'))
+  return (
+    <div>
+      <div className="awning thin" />
+      <main className="page" style={{ paddingTop: 16 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <button className="round" aria-label="Retour" onClick={() => back()}><Icon.back /></button>
+          <div style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+            <h1 className="h2" style={{ fontSize: 28 }}>{category}</h1>
+            {ctx.loaded && <span className="small muted">{count(recipes.length)}</span>}
+          </div>
+        </div>
+        <div className="list">
+          {recipes.map((r) => <Row key={r.id} r={r} />)}
+          {ctx.loaded && recipes.length === 0 && <p className="muted" style={{ textAlign: 'center' }}>Aucune recette dans cette catégorie.</p>}
+        </div>
       </main>
     </div>
   )

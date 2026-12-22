@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildPart, detectMinutes, ingredientLabel, ingredientTags, miseEnPlace, parseIngredient, remindersFor } from './logic'
+import { allCategories, buildPart, categoryError, detectMinutes, ingredientLabel, ingredientTags, miseEnPlace, parseIngredient, remindersFor } from './logic'
 import type { Recipe } from './types'
 
 const recipe = (ingredientsText: string, stepsText: string): Recipe => ({
@@ -96,4 +96,16 @@ it('detectMinutes', () => {
   expect(detectMinutes('Laisse reposer 1 h 30 au frais')).toBe(90)
   expect(detectMinutes('Cuire 1h')).toBe(60)
   expect(detectMinutes('Mélange')).toBeUndefined()
+})
+
+describe('catégories', () => {
+  it('garde visibles les catégories connues seulement par une recette', () => {
+    expect(allCategories(['Salé', 'Gâteaux'], [recipe('', ''), recipe('', '')])).toEqual(['Salé', 'Gâteaux', 'Tartes'])
+  })
+  it('refuse les noms vides et les doublons, mais accepte de corriger la casse', () => {
+    expect(categoryError('  ', ['Tartes'])).not.toBe('')
+    expect(categoryError(' tartes ', ['Tartes'])).toContain('Tartes')
+    expect(categoryError('tartes', ['Tartes'], 'Tartes')).toBe('')
+    expect(categoryError('Noël', ['Tartes'])).toBe('')
+  })
 })

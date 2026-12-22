@@ -10,10 +10,11 @@ import {
   persistentLocalCache,
   persistentMultipleTabManager,
   setDoc,
+  writeBatch,
   type Firestore,
 } from 'firebase/firestore'
 import { firebaseConfig } from './firebase-config'
-import type { Recipe } from './types'
+import { DEFAULT_CATEGORIES, type Recipe } from './types'
 
 export const cloudEnabled = !!firebaseConfig.projectId
 const KEY = 'sogouter.carnet'
@@ -51,6 +52,9 @@ export async function createCarnet(id: string) {
 
 export interface Store {
   subscribe(cb: (recipes: Recipe[]) => void, onError: (e: Error) => void): () => void
+  subscribeCategories(cb: (categories: string[]) => void, onError: (e: Error) => void): () => void
+  /** Enregistre la liste et, si besoin, range en même temps des recettes (ids) dans une autre catégorie. */
+  saveCategories(list: string[], move?: { ids: string[]; to: string }): void
   save(r: Recipe): void
   remove(id: string): void
   savePhoto(id: string, data: string | null): void
@@ -63,9 +67,19 @@ const report = (e: unknown) => console.error('So’Goûter : échec de synchroni
 function cloudStore(carnet: string): Store {
   const fs = firestore()
   const recettes = collection(fs, 'carnets', carnet, 'recettes')
+  const categories = doc(fs, 'carnets', carnet, 'meta', 'categories')
   return {
     subscribe(cb, onError) {
       return onSnapshot(recettes, (snap) => cb(snap.docs.map((d) => d.data() as Recipe)), onError)
+    },
+    subscribeCategories(cb, onError) {
+      return onSnapshot(categories, (snap) => cb((snap.data()?.list as string[]) ?? DEFAULT_CATEGORIES), onError)
+    },
+    saveCategories(list, move) {
+      const batch = writeBatch(fs)
+      batch.set(categories, { list })
+      move?.ids.forEach((id) => batch.update(doc(recettes, id), { category: move.to, updatedAt: Date.now() }))
+      batch.commit().catch(report)
     },
     // Pas d'await : hors connexion, l'écriture est gardée et envoyée au retour du réseau.
     save: (r) => void setDoc(doc(recettes, r.id), strip(r)).catch(report),
@@ -92,11 +106,23 @@ function localStore(): Store {
     localStorage.setItem('sogouter.local', JSON.stringify(rs))
     listeners.forEach((l) => l(rs))
   }
+  const catListeners = new Set<(c: string[]) => void>()
+  const readCats = (): string[] => JSON.parse(localStorage.getItem('sogouter.categories') || 'null') ?? DEFAULT_CATEGORIES
   return {
     subscribe(cb) {
       listeners.add(cb)
       cb(read())
       return () => listeners.delete(cb)
+    },
+    subscribeCategories(cb) {
+      catListeners.add(cb)
+      cb(readCats())
+      return () => catListeners.delete(cb)
+    },
+    saveCategories(list, move) {
+      localStorage.setItem('sogouter.categories', JSON.stringify(list))
+      if (move) write(read().map((r) => (move.ids.includes(r.id) ? { ...r, category: move.to } : r)))
+      catListeners.forEach((l) => l(list))
     },
     save: (r) => write([...read().filter((x) => x.id !== r.id), strip(r)]),
     remove: (id) => {

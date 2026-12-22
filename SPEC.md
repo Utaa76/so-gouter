@@ -19,12 +19,18 @@ Décisions validées le 2026-12-08.
 
 ## Style
 - Salon de thé rétro : rayures, rose et crème. Mignon, donne envie de pâtisser.
+- Accueil : les catégories non vides en liste, sans image ; en toucher une ouvre ses recettes.
 - Pâtisserie en vedette, catégorie « salé » secondaire.
 - Maquette du style à valider avant la construction.
 
 ## Recettes
 - Saisie manuelle ; ingrédients saisis en liste classique en début de recette.
 - Parties optionnelles (pâte, crème, glaçage…), chacune avec ingrédients + étapes.
+
+## Catégories
+- Une seule catégorie par recette ; liste commune aux deux téléphones (`meta/categories`).
+- Dans les réglages : ajouter, renommer, supprimer, changer l'ordre (celui de l'accueil) en glissant une poignée.
+- Supprimer une catégorie non vide déplace d'abord ses recettes : aucune recette n'est supprimée.
 
 ## Étapes & ingrédients (point clé)
 - Rattachement automatique ingrédient ↔ étape(s) par détection dans le texte, corrigeable.

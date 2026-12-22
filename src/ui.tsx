@@ -20,6 +20,7 @@ export const Icon = {
   timer: (p: { size?: number }) => <I size={p.size}><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M9 2h6" /></I>,
   gear: () => <I><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" /></I>,
   back: () => <I size={22} sw={2.4}><path d="M15 5l-7 7 7 7" /></I>,
+  grip: () => <I size={22} fill="currentColor">{[6, 12, 18].flatMap((y) => [8.5, 15.5].map((x) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.9" />))}</I>,
   next: () => <I size={20} sw={2.4}><path d="M9 5l7 7-7 7" /></I>,
   close: (p: { size?: number }) => <I size={p.size ?? 20} sw={2.4}><path d="M6 6l12 12M18 6L6 18" /></I>,
   toque: () => <I size={22} sw={2.2}><path d="M6 13.9A4 4 0 018 6.1a5 5 0 018 0 4 4 0 012 7.8V20H6v-6.1z" /><path d="M6 17h12" /></I>,
