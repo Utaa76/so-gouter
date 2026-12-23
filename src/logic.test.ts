@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { allCategories, buildPart, categoryError, detectMinutes, ingredientLabel, ingredientTags, miseEnPlace, parseIngredient, remindersFor } from './logic'
+import { allCategories, buildPart, categoryError, detectMinutes, ingredientLabel, ingredientTags, isPreheat, miseEnPlace, parseIngredient, remindersFor } from './logic'
 import type { Recipe } from './types'
 
 const recipe = (ingredientsText: string, stepsText: string): Recipe => ({
@@ -96,6 +96,11 @@ it('detectMinutes', () => {
   expect(detectMinutes('Laisse reposer 1 h 30 au frais')).toBe(90)
   expect(detectMinutes('Cuire 1h')).toBe(60)
   expect(detectMinutes('Mélange')).toBeUndefined()
+})
+
+it('isPreheat', () => {
+  for (const t of ['Préchauffer le four à 180 °C', 'PRÉCHAUFFEZ le four', 'Préchauffe le four.', 'Faire prechauffer le four', 'Allume le four à 200 °C']) expect(isPreheat(t)).toBe(true)
+  for (const t of ['Enfourne 25 min dans le four préchauffé', 'Verse dans la poêle préchauffée', 'Enfourne 25 min']) expect(isPreheat(t)).toBe(false)
 })
 
 describe('catégories', () => {

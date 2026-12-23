@@ -29,6 +29,7 @@ export const Icon = {
   sun: () => <I size={14} sw={2.4}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2" /></I>,
   camera: () => <I size={22}><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></I>,
   whisk: (p: { size?: number }) => <I size={p.size ?? 40} sw={1.6}><path d="M12 14v8" /><path d="M12 14c-4 0-5-5-5-8a5 5 0 0110 0c0 3-1 8-5 8z" /><path d="M12 14c-1.5 0-2-5-2-8s.9-5 2-5 2 2 2 5-.5 8-2 8z" /></I>,
+  flame: (p: { size?: number }) => <I size={p.size ?? 26}><path d="M12 3c.5 3.5 6 6 6 11a6 6 0 01-12 0c0-2.2 1-3.8 2.5-5 .2 1.6.8 2.5 1.8 3C10 8.5 10.5 5.5 12 3z" /></I>,
   check: () => <I size={20} sw={2.6}><path d="M5 12l5 5L20 7" /></I>,
 }
 

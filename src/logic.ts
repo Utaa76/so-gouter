@@ -202,6 +202,10 @@ export function detectMinutes(text: string): number | undefined {
 
 export const isRest = (text: string) => /repos|reposer|refriger|frigo|congel|lever|pousse|nuit/.test(norm(text))
 
+/** Étape où il faut allumer le four (« préchauffe », pas « dans le four préchauffé » : l'accent final compte). */
+export const isPreheat = (text: string) =>
+  /pr[ée]chauff(?:ez?|er|ons|age)(?!\p{L})|allum(?:ez?|er|ons) (?:le|ton|votre) four/u.test(text.normalize('NFC').toLowerCase())
+
 // ---------- Construction depuis l'éditeur ----------
 
 export type EditorPart = { id: string; name: string; ingredientsText: string; stepsText: string }

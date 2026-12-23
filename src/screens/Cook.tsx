@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { back, type Ctx } from '../App'
-import { flatSteps, fmtDuration, ingredientLabel, isRest, miseEnPlace, remindersFor, useLabel } from '../logic'
+import { flatSteps, fmtDuration, ingredientLabel, isPreheat, isRest, miseEnPlace, remindersFor, useLabel } from '../logic'
 import { useFactor } from '../scale'
 import { clock, fmtLeft, startTimer, stopTimer, useTimers } from '../timers'
 import type { Recipe } from '../types'
@@ -111,7 +111,10 @@ export function Cook({ ctx, recipe: r }: { ctx: Ctx; recipe: Recipe }) {
         {cur && (
           <>
             {cur.part.name && <span style={{ fontFamily: 'var(--serif)', fontStyle: 'italic', fontWeight: 600, fontSize: 17, color: 'var(--rasp)' }}>{cur.part.name}</span>}
-            <p className="cook-text" style={{ marginTop: cur.part.name ? -8 : 0 }}>{cur.step.text}</p>
+            {isPreheat(cur.step.text) && (
+              <div className="preheat-banner"><Icon.flame />Pense au four !</div>
+            )}
+            <p className="cook-text" style={{ marginTop: cur.part.name && !isPreheat(cur.step.text) ? -8 : 0 }}>{cur.step.text}</p>
             {cur.step.uses.length > 0 && (
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {cur.step.uses.map((u, i) => <span key={i} className="ichip">{useLabel(r, u, cur.no, factor)}</span>)}

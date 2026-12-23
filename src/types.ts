@@ -14,6 +14,7 @@ export type Recipe = {
   servings: number
   mould?: number // diamètre du moule rond, en cm
   duration?: number // minutes
+  baking?: number // cuisson, en minutes
   rest?: number // minutes
   parts: Part[]
   thumb?: string // miniature JPEG (data URL)

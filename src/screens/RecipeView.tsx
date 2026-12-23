@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { back, go, type Ctx } from '../App'
-import { flatSteps, fmtDuration, ingredientLabel, ingredientTags } from '../logic'
+import { flatSteps, fmtDuration, ingredientLabel, ingredientTags, isPreheat } from '../logic'
 import { useFactor } from '../scale'
 import type { Recipe } from '../types'
 import { Hearts, Icon } from '../ui'
@@ -37,6 +37,7 @@ export function RecipeView({ ctx, recipe: r }: { ctx: Ctx; recipe: Recipe }) {
           <h1 style={{ fontWeight: 700, fontSize: 30, lineHeight: 1.1 }}>{r.title}</h1>
           <div className="meta">
             {r.duration ? <span>{fmtDuration(r.duration)}</span> : null}
+            {r.baking ? <span>Cuisson {fmtDuration(r.baking)}</span> : null}
             {r.rest ? <span>Repos {fmtDuration(r.rest)}</span> : null}
             <Hearts value={r.rating} onChange={(rating) => update({ rating })} size={18} />
           </div>
@@ -96,7 +97,14 @@ export function RecipeView({ ctx, recipe: r }: { ctx: Ctx; recipe: Recipe }) {
             <div key={p.id}>
               {multi && p.name && <h3 className="part-name" style={{ marginBottom: 8 }}>{p.name}</h3>}
               <ol className="steps">
-                {p.steps.map((st) => <li key={st.id} data-no={flat.find((f) => f.step === st)?.no}>{st.text}</li>)}
+                {p.steps.map((st) => {
+                  const hot = isPreheat(st.text)
+                  return (
+                    <li key={st.id} className={hot ? 'preheat' : undefined} data-no={flat.find((f) => f.step === st)?.no}>
+                      {hot ? <div><b><Icon.flame size={18} />Pense au four !</b>{st.text}</div> : st.text}
+                    </li>
+                  )
+                })}
               </ol>
             </div>
           ))}

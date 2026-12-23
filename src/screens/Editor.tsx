@@ -15,6 +15,7 @@ export function Editor({ ctx, recipe }: { ctx: Ctx; recipe?: Recipe }) {
   const [servings, setServings] = useState(String(recipe?.servings ?? 6))
   const [mould, setMould] = useState(recipe?.mould ? String(recipe.mould) : '')
   const [duration, setDuration] = useState(fmtDuration(recipe?.duration))
+  const [baking, setBaking] = useState(fmtDuration(recipe?.baking))
   const [rest, setRest] = useState(fmtDuration(recipe?.rest))
   const [parts, setParts] = useState<EditorPart[]>(recipe?.parts.length ? recipe.parts.map(toEditorPart) : [emptyPart()])
   const [photo, setPhoto] = useState<{ photo: string; thumb: string } | null | undefined>(undefined) // undefined = inchangée
@@ -50,6 +51,7 @@ export function Editor({ ctx, recipe }: { ctx: Ctx; recipe?: Recipe }) {
       servings: Math.max(1, parseInt(servings) || 1),
       mould: parseInt(mould) || undefined,
       duration: parseDuration(duration),
+      baking: parseDuration(baking),
       rest: parseDuration(rest),
       parts: builtParts,
       thumb,
@@ -116,7 +118,10 @@ export function Editor({ ctx, recipe }: { ctx: Ctx; recipe?: Recipe }) {
         <div className="fields2">
           <label className="field"><span>Parts</span><input className="input" inputMode="numeric" value={servings} onChange={(e) => setServings(e.target.value)} /></label>
           <label className="field"><span>Moule rond (cm)</span><input className="input" inputMode="numeric" placeholder="facultatif" value={mould} onChange={(e) => setMould(e.target.value)} /></label>
+        </div>
+        <div className="fields2 fields3">
           <label className="field"><span>Durée</span><input className="input" placeholder="1 h 30" value={duration} onChange={(e) => setDuration(e.target.value)} /></label>
+          <label className="field"><span>Cuisson</span><input className="input" placeholder="35 min" value={baking} onChange={(e) => setBaking(e.target.value)} /></label>
           <label className="field"><span>Repos</span><input className="input" placeholder="—" value={rest} onChange={(e) => setRest(e.target.value)} /></label>
         </div>
 
